@@ -3,12 +3,38 @@ const { verifyToken } = require("./middlewares/auth.middleware");
 const express = require("express");
 const cors = require("cors");
 const sellerApplicationRoutes = require("./modules/sellerApplication/sellerApplication.route");
-
 const userRoutes = require("./modules/user/user.route");
-
+const listingRoutes = require("./modules/listing/listing.route");
+const orderRoutes = require("./modules/order/order.route");
+const adminRoutes = require("./modules/admin/admin.route");
 const app = express();
 
-app.use(cors());
+// Allowed Frontend Origins
+const allowedOrigins = (
+  process.env.CLIENT_ORIGINS ||
+  "http://localhost:3000"
+)
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+// Configure CORS
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow requests without browser Origin
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Origin not allowed by CORS."));
+    },
+
+    methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
 app.use(express.json());
 
 app.get("/", (req, res) => {
@@ -70,4 +96,7 @@ app.get(
 // User Routes
 app.use("/api/users", userRoutes);
 app.use("/api/seller-applications", sellerApplicationRoutes);
+app.use("/api/listings", listingRoutes);
+app.use("/api/orders", orderRoutes);
+app.use("/api/admin", adminRoutes);
 module.exports = app;

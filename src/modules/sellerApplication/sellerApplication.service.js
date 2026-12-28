@@ -6,11 +6,13 @@ const createApplication = async (applicationData) => {
   const { userId } = applicationData;
 
   const existingApplication =
-    await sellerApplicationRepository.findApplicationByUserId(userId);
+  await sellerApplicationRepository.findActiveApplicationByUserId(userId);
 
-  if (existingApplication) {
-    throw new Error("You have already submitted a seller application.");
-  }
+if (existingApplication) {
+  throw new Error(
+    "You already have a pending or approved seller application."
+  );
+}
 
   const result =
     await sellerApplicationRepository.createApplication(applicationData);

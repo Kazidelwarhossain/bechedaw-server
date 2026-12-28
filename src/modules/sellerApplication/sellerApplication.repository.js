@@ -27,7 +27,17 @@ const findApplicationByUserId = async (userId) => {
     .collection("sellerApplications")
     .findOne({ userId });
 };
+// Find an active seller application by user ID
+const findActiveApplicationByUserId = async (userId) => {
+  const db = getDB();
 
+  return await db.collection("sellerApplications").findOne({
+    userId,
+    status: {
+      $in: ["pending", "approved"],
+    },
+  });
+};
 // Get all seller applications
 const getAllApplications = async () => {
   const db = getDB();
@@ -88,6 +98,7 @@ const approveSellerAccount = async (userId) => {
 module.exports = {
   createApplication,
   findApplicationByUserId,
+  findActiveApplicationByUserId,
   getAllApplications,
   findApplicationById,
   updateApplicationStatus,
