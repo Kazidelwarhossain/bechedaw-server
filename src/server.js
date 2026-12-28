@@ -16,9 +16,11 @@ const startServer = async () => {
     await connectDB();
 
     // Start Express server
-    app.listen(PORT, () => {
-      console.log(`BecheDaw server running on port ${PORT}`);
-    });
+   app.listen(PORT, "0.0.0.0", () => {
+  console.log(
+    `BecheDao server running on port ${PORT}`
+  );
+});
 
   } catch (error) {
     console.error("Server startup failed:", error.message);
